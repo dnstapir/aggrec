@@ -54,6 +54,7 @@ services:
   nats-box:
     image: natsio/nats-box:latest
     restart: unless-stopped
+    command: "sleep 24h"
     environment:
       - NATS_URL=nats://nats:4222
   otel-collector:
