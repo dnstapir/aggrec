@@ -123,6 +123,7 @@ def get_new_aggregate_event_message(metadata: AggregateMetadata, settings: Setti
         "aggregate_type": metadata.aggregate_type.value,
         "created": metadata.id.generation_time.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "creator": str(metadata.creator),
+        "http_headers": metadata.http_headers,
         "metadata_location": urljoin(
             str(settings.metadata_base_url),
             f"/api/v1/aggregates/{metadata.id}",
