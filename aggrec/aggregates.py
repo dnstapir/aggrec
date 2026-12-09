@@ -70,7 +70,7 @@ aggregates_nats_queue_drops = meter.create_counter(
     description="NATS messages dropped due to full queue",
 )
 
-METADATA_HTTP_HEADERS = [
+METADATA_HTTP_HEADERS = {
     "User-Agent",
     "Content-Length",
     "Content-Type",
@@ -78,7 +78,11 @@ METADATA_HTTP_HEADERS = [
     "Content-Encoding",
     "Signature",
     "Signature-Input",
-]
+}
+
+EVENT_HTTP_HEADERS = {
+    "User-Agent",
+}
 
 S3_STREAM_CHUNK_SIZE = 64 * 1024  # 64 KB
 
@@ -123,6 +127,9 @@ def get_new_aggregate_event_message(metadata: AggregateMetadata, settings: Setti
         "aggregate_type": metadata.aggregate_type.value,
         "created": metadata.id.generation_time.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "creator": str(metadata.creator),
+        "http_headers": {k: v for k, v in metadata.http_headers.items() if k in EVENT_HTTP_HEADERS},
+        **({"http_remote_host": metadata.http_remote_host} if metadata.http_remote_host else {}),
+        **({"http_remote_port": metadata.http_remote_port} if metadata.http_remote_port else {}),
         "metadata_location": urljoin(
             str(settings.metadata_base_url),
             f"/api/v1/aggregates/{metadata.id}",
@@ -360,6 +367,8 @@ Derived components MUST NOT be included in the signature input.
         aggregate_interval_duration=aggregate_interval_duration,
         creator=creator,
         http_headers=http_headers,
+        http_remote_host=request.client.host if request.client and request.client.host else None,
+        http_remote_port=request.client.port if request.client and request.client.port else None,
         content_type=content_type,
         content_digest=content_digest,
         s3_bucket=s3_bucket,

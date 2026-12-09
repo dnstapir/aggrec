@@ -51,6 +51,12 @@ services:
     ports:
       - 127.0.0.1:4222:4222/tcp
       - 127.0.0.1:8222:8222/tcp
+  nats-box:
+    image: natsio/nats-box:latest
+    restart: unless-stopped
+    command: "sleep 24h"
+    environment:
+      - NATS_URL=nats://nats:4222
   otel-collector:
     image: otel/opentelemetry-collector:latest
     command: ["--config=/etc/otel-collector-config.yaml"]

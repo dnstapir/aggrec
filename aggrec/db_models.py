@@ -22,6 +22,9 @@ class AggregateMetadata(Document):
 
     aggregate_type = EnumField(AggregateType)
 
+    http_remote_host = StringField()
+    http_remote_port = IntField()
+
     http_headers = DictField()
 
     content_type = StringField()
