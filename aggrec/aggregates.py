@@ -80,6 +80,10 @@ METADATA_HTTP_HEADERS = [
     "Signature-Input",
 ]
 
+EVENT_HTTP_HEADERS = [
+    "User-Agent",
+]
+
 S3_STREAM_CHUNK_SIZE = 64 * 1024  # 64 KB
 
 REQUIRED_SIGNED_COMPONENTS: set[str] = {"content-length", "content-type", "content-digest"}
@@ -123,7 +127,7 @@ def get_new_aggregate_event_message(metadata: AggregateMetadata, settings: Setti
         "aggregate_type": metadata.aggregate_type.value,
         "created": metadata.id.generation_time.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "creator": str(metadata.creator),
-        "http_headers": metadata.http_headers,
+        "http_headers": {k: v for k, v in metadata.http_headers.items() if k in EVENT_HTTP_HEADERS},
         **({"http_remote_host": metadata.http_remote_host} if metadata.http_remote_host else {}),
         **({"http_remote_port": metadata.http_remote_port} if metadata.http_remote_port else {}),
         "metadata_location": urljoin(
