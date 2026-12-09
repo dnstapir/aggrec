@@ -70,7 +70,7 @@ aggregates_nats_queue_drops = meter.create_counter(
     description="NATS messages dropped due to full queue",
 )
 
-METADATA_HTTP_HEADERS = [
+METADATA_HTTP_HEADERS = {
     "User-Agent",
     "Content-Length",
     "Content-Type",
@@ -78,11 +78,11 @@ METADATA_HTTP_HEADERS = [
     "Content-Encoding",
     "Signature",
     "Signature-Input",
-]
+}
 
-EVENT_HTTP_HEADERS = [
+EVENT_HTTP_HEADERS = {
     "User-Agent",
-]
+}
 
 S3_STREAM_CHUNK_SIZE = 64 * 1024  # 64 KB
 
