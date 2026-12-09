@@ -124,6 +124,8 @@ def get_new_aggregate_event_message(metadata: AggregateMetadata, settings: Setti
         "created": metadata.id.generation_time.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "creator": str(metadata.creator),
         "http_headers": metadata.http_headers,
+        "http_remote_host": metadata.http_remote_host,
+        "http_remote_port": metadata.http_remote_port,
         "metadata_location": urljoin(
             str(settings.metadata_base_url),
             f"/api/v1/aggregates/{metadata.id}",
@@ -361,6 +363,8 @@ Derived components MUST NOT be included in the signature input.
         aggregate_interval_duration=aggregate_interval_duration,
         creator=creator,
         http_headers=http_headers,
+        http_remote_host=request.client.host,
+        http_remote_port=request.client.port,
         content_type=content_type,
         content_digest=content_digest,
         s3_bucket=s3_bucket,

@@ -24,7 +24,7 @@ class AggregateMetadataResponse(BaseModel):
     aggregate_type: AggregateType = Field(title="Aggregate type", examples=["histogram"])
     created: datetime = Field(title="Aggregate creation timestamp")
     creator: str = Field(title="Aggregate creator")
-    headers: dict = Field(title="Dictionary of relevant HTTP headers")
+    headers: dict[str, str] = Field(title="Dictionary of relevant HTTP headers")
     content_type: str = Field(title="Content MIME type")
     content_length: int = Field(title="Content length")
     content_location: str = Field(title="Content location (URL)")
